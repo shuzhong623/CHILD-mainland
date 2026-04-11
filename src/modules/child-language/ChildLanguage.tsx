@@ -190,24 +190,18 @@ export default function ChildLanguage() {
 
     const data = await res.json()
     if (currentRequestId !== requestIdRef.current) return
+    
     const corrected = data.structure["修改后完整表达"]
+    const engSentences = data.structure.sentences || []
+    
     setCorrectedText(corrected)
-
-    const engRes = await fetch("/api/generateEnglish", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ correctedText: corrected })
-    })
-
-    const engData = await engRes.json()
-    if (currentRequestId !== requestIdRef.current) return
-    setSentences(engData.sentences)
+    setSentences(engSentences)
 
     saveToHistory({
       time: new Date().toLocaleString(),
       rawText,
       correctedText: corrected,
-      sentences: engData.sentences
+      sentences: engSentences
     })
 
     setLoading(false)
@@ -358,19 +352,7 @@ export default function ChildLanguage() {
           🌈 表达小课堂
         </h1>
 
-        {useMediaRecorder && (
-          <div style={{
-            background: "rgba(255,255,255,0.9)",
-            padding: "8px 16px",
-            borderRadius: 12,
-            marginBottom: 12,
-            fontSize: 12,
-            color: "#666",
-            textAlign: "center"
-          }}>
-            📱 当前使用录音模式（您的浏览器不支持实时语音识别）
-          </div>
-        )}
+
 
         <div style={{ ...cardStyle, textAlign: "center" }}>
           <button 
